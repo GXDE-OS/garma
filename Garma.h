@@ -62,6 +62,7 @@ private:
     void listenToStdIn();
     void exitStdIn();
     void notify(const QString message, bool noClose = false);
+    void positionDialog();
 
     QString labelText(const QString &s) const; // m_zenity requires \n and \t interpretation in html.
 private slots:

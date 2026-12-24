@@ -62,6 +62,7 @@
 #include <ddialog.h>
 #include <DApplication>
 #include <dinputdialog.h>
+#include <bernese/window_effects.h>
 #include "inputguard.h"
 #include "gmessagebox.h"
 #include "gprogressdialog.h"
@@ -324,7 +325,38 @@ Garma::Garma(int &argc, char **argv) : DApplication(argc, argv)
             XSetTransientForHint(dpy, m_dialog->winId(), m_parentWindow);
 #endif
         }
+        positionDialog();
     }
+}
+
+void Garma::positionDialog()
+{
+    if (!m_dialog || m_type == Dzen)
+        return;
+    // Popups and tooltips are placed relative to their parent or by Qt.
+    // Popup includes the Window bit, so compare the type, not the flags.
+    const Qt::WindowType type = m_dialog->windowType();
+    if (type == Qt::Popup || type == Qt::ToolTip)
+        return;
+    if (!bernese::window_effects::IsWindowPositionSupported())
+        return;
+
+    QWindow *window = m_dialog->windowHandle();
+    if (!window)
+        return;
+
+    QPoint position = m_pos;
+    if (position.x() >= INT_MAX) {
+        QScreen *screen = window->screen();
+        if (!screen)
+            screen = QGuiApplication::primaryScreen();
+        if (!screen)
+            return;
+        const QRect available = screen->availableGeometry();
+        position.setX(available.x() + (available.width() - m_dialog->width()) / 2);
+        position.setY(available.y() + (available.height() - m_dialog->height()) / 2);
+    }
+    bernese::window_effects::SetWindowPosition(window, position);
 }
 
 void Garma::setDialogIconWithStandard(int index, QDialog *dialog)
@@ -2012,5 +2044,3 @@ void Garma::printHelp(const QString &category)
         printf("  %-53s%s\n", qPrintable(help.first), qPrintable(help.second));
     printf("\n");
 }
-
-

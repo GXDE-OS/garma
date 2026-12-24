@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.14)
-project(garma VERSION 1.2.3 LANGUAGES CXX)
+project(garma VERSION 2.0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -10,6 +10,7 @@ find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets DBus)
 find_package(PkgConfig REQUIRED)
 
 pkg_check_modules(DTK2WIDGET REQUIRED IMPORTED_TARGET dtk2widget)
+pkg_check_modules(BERNESE REQUIRED IMPORTED_TARGET gxde-bernese-qt6)
 
 set(SOURCES
     main.cpp
@@ -42,6 +43,7 @@ target_link_libraries(garma PRIVATE
     Qt6::Widgets
     Qt6::DBus
     PkgConfig::DTK2WIDGET
+    PkgConfig::BERNESE
     X11
 )
 

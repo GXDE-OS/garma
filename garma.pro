@@ -11,7 +11,7 @@ SOURCES = Garma.cpp \
     main.cpp
 QT      += dbus gui widgets
 CONFIG += link_pkgconfig
-PKGCONFIG += dtkwidget
+PKGCONFIG += dtkwidget gxde-bernese-qt6
 
 lessThan(QT_MAJOR_VERSION, 6){
   unix:!macx:QT += x11extras

@@ -1,3 +1,11 @@
+garma (2.0.1) UNRELEASED; urgency=medium
+
+  * 修复 Wayland 下弹窗不在屏幕中心：显示后通过 GXDE Bernese 的
+    SetWindowPosition 定位，默认居中，--pos 也生效；X11 行为不变。
+  * 依赖 gxde-bernese-qt6。
+
+ -- shenmo <shenmo@spark-app.store>  Fri, 25 Dec 2026 00:55:00 +0800
+
 garma (2.0.0) UNRELEASED; urgency=medium
 
   * 修复 Garma 图标在高分屏模糊
