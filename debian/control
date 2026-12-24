@@ -9,6 +9,7 @@ Build-Depends:
  libdtk6core-dev,
  libdtk2widget6-dev,
  libgxde-bernese-qt6-dev,
+ libwayland-dev,
  qt6-base-dev,
  qt6-tools-dev-tools,
  pkg-config
